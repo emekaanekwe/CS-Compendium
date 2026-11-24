@@ -1,0 +1,4 @@
+number, class, description, 
+1, "movement", "reward penalties are increased by 1 for 1 turn"
+2, "movement", "reward penalties are decresed by 1 for 1 turn"
+3, "interact", "any adjacent agent must give you right of way"

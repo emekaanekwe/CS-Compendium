@@ -17,6 +17,7 @@ def main():
     args = get_args()
     new_card = Cards.make_card(args.name)
     new_deck = Cards.make_deck(args.name)
+    # TODO
     Cards.add_card_to_deck(new_deck, new_card)
     print(f'new_card = {new_card}')
     print(f"number of cards:", len(Cards.self.deck))
