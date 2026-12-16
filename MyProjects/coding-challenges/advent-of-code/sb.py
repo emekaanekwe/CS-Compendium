@@ -1,25 +1,22 @@
-s = "923\n412"
+# read file
+from pathlib import Path
+import numpy as np
+script_dir = Path(__file__).resolve().parent
+print(script_dir)
 
-vals = []
-for i in s.splitlines():
-    vals.append(int(i))
+# Build the path to your file for scanning
+file_path = script_dir / "3_proxy_data.txt"
 
-print(vals, type(vals), type(vals[0]))
+with file_path.open("r", encoding="utf-8") as f:
+  data = f.read()
 
-    
-#for line in data.splitlines():
-#  numbers = [int(num) for num in line.split()]
-#  print(numbers)
+# convert str into list with \n as new row
+data_split = data.split()
+print(len(data_split))
 
-with open("1_data.txt", "r", encoding="utf-8") as file:
-    values = [int(line) for line in file]
+# transform list into tuple of coordinates for cooresponding char
+grid_tuple = tuple(((x, y), data_split[x][y]) for x in range(len(data_split)) for y in range(len(data_split)))
+#print(grid_tuple)
 
-freq = {}
-for value in values:
-    freq[value] = freq.get(value, 0) + 1
-
-top_three = sorted(
-    freq.items(), key=lambda item: item[1], reverse=False)[3:]
-
-for value, count in top_three:
-    print(f"{value}: {count} times")
+with open(str(script_dir) + "/output.txt", "w", encoding="utf-8") as text:
+    text.write(str(grid_tuple))

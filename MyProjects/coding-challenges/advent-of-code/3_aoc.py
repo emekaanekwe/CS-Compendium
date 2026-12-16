@@ -1,3 +1,5 @@
+
+
 '''
 ###
 ###
@@ -49,10 +51,13 @@ proxy3 = ("....",
           "###.",
           "###.")
 
+# =================================================
+
 # read file
 from pathlib import Path
 import numpy as np
 script_dir = Path(__file__).resolve().parent
+print(script_dir)
 
 # Build the path to your file
 file_path = script_dir / "3_data.txt"
@@ -61,43 +66,22 @@ with file_path.open("r", encoding="utf-8") as f:
   data = f.read()
 
 #print(data)
-print(type(data))
+
+new_line_indices = [i for i, char in enumerate(data) if char == "\n"]
+print(new_line_indices)
+print(len(new_line_indices))
+
+data_split = data.split()
+
+# convert into grid using list comprehension of tuples
+grid_tuple = tuple(((x, y), data_split[x][y]) for x in range(len(data_split)) for y in range(len(data_split)))
 
 
-# convert into grid using dict
-grid = {}
-grid[0] = 1
-print(grid)
+#print(grid_tuple)
+print(type(grid_tuple))
+# output tuple to a file for observation
 
-# convert into grid using tuples
-
-
-grid_size = 3
-grid_world = tuple((x, y) for x in range(len(proxy1)) for y in range(len(proxy1)))
-print("proxy1", proxy1)
-#grid_tuple = tuple(((x,y),z) for x in range(len(proxy1)) for y in range(len(proxy1)) for z in proxy1)
-proxy1 = ("..#", 
-          ".#.", 
-          "#..", )
-l = []
-#grid_tuple = tuple(((r,c), x[y]) for r in range(len(proxy1)) for c in range(len(proxy1)) for x in proxy1 for y in range(len(proxy1)))
-t = tuple((row, col) for row in range(len(proxy1)) for col in range(len(proxy1)))
-print(t)
-for row in range(len(proxy1)):
-    for col in range(len(proxy1)):
-        grid_tuple = tuple(((row, col), x[y]) for x in proxy1 for y in range(len(proxy1)))
+with open(str(script_dir) + "/output.txt", "w", encoding="utf-8") as text:
+    text.write(str(grid_tuple))
         
-print("grid tuple",grid_tuple)    
 
-print(grid_world)
-num_agents = 1
-
-# use q table to insert # and . chars
-
-q_tables = [np.full(shape=(3,3), fill_value=".", dtype=str) 
-                for _ in range(num_agents)]
-
-
-
-
-print("q table:", q_tables)
